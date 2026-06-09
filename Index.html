@@ -1,0 +1,520 @@
+:: StoryTitle
+11457241鄧守哲
+
+
+:: StoryData
+{
+  "ifid": "4C376DF7-04B1-48EF-8A05-A51277548D9B",
+  "format": "SugarCube",
+  "format-version": "2.37.3",
+  "start": "Hotel",
+  "zoom": 1
+}
+
+
+:: Ending {"position":"1025,275","size":"100,100"}
+<h1>旅行結束</h1>
+
+你的總人氣：
+
+$popularity
+
+<<if $popularity >= 1000>>
+
+🌟 百萬旅遊網紅結局
+
+<<elseif $popularity >= 500>>
+
+😊 小有名氣旅人結局
+
+<<else>>
+
+😢 乏人問津結局
+
+<</if>>
+
+
+
+:: FailSleep {"position":"250,500","size":"100,100"}
+你失眠了...
+
+隔天只有一半體力。
+
+<<set $day += 1>>
+
+<<set $energy = 50>>
+
+<<if $day > 7>>
+
+<<goto "Ending">>
+
+<<else>>
+
+[[開始新的一天|Hotel]]
+
+<</if>>
+
+
+
+:: Hotel {"position":"275,400","size":"100,100"}
+<h2>🏨旅館</h2>
+
+今天是第 $day 天。
+
+你的體力：
+
+$energy
+
+[[出門旅行|Map]]
+
+
+
+:: Hualien {"position":"925,475","size":"100,100"}
+<h2>🏞️花蓮海岸</h2>
+
+你來到壯麗的花蓮海岸。
+
+學到新單字：
+
+海岸
+
+懸崖
+
+風景
+
+<<run $todayWords.push("海岸")>>
+
+<<run $todayWords.push("懸崖")>>
+
+<<run $todayWords.push("風景")>>
+
+<<run $notebook.push("海岸")>>
+
+<<run $notebook.push("懸崖")>>
+
+<<run $notebook.push("風景")>>
+
+<<set $energy -= 20>>
+
+<<set $popularity += 100>>
+
+體力 -20
+
+人氣 +100
+
+[[返回地圖|Map]]
+
+
+:: Intro {"position":"50,325","size":"100,100"}
+你是一名來台灣交換的外籍留學生。
+
+你決定利用七天時間完成環島旅行。
+
+同時經營自己的旅遊部落格。
+
+目標是成為知名旅遊網紅！
+
+[[出發！|Hotel]]
+
+
+:: Jiufen {"position":"425,625","size":"100,100"}
+h2>🏮九份老街</h2>
+
+你來到熱鬧的九份老街。
+
+學到新單字：
+
+老街
+
+茶館
+
+觀光客
+
+<<run $todayWords.push("老街")>>
+
+<<run $todayWords.push("茶館")>>
+
+<<run $todayWords.push("觀光客")>>
+
+<<run $notebook.push("老街")>>
+
+<<run $notebook.push("茶館")>>
+
+<<run $notebook.push("觀光客")>>
+
+<<set $energy -= 20>>
+
+<<set $popularity += 100>>
+
+體力 -20
+
+人氣 +100
+
+[[返回地圖|Map]]
+
+
+:: Map {"position":"800,300","size":"100,100"}
+<h2>🗺️台灣地圖</h2>
+
+選擇今天想去的地方：
+
+[[🚉台北車站|Taipei]]
+
+[[🏮九份老街|Jiufen]]
+
+[[🌊日月潭|SunMoonLake]]
+
+[[🎨高雄駁二|Pier2]]
+
+[[🏞️花蓮海岸|Hualien]]
+
+[[回旅館休息|Sleep]]
+
+
+
+:: NextDay {"position":"100,500","size":"100,100"}
+測驗成功！
+
+人氣 +100
+
+<<set $day += 1>>
+
+<<set $energy = 100>>
+
+<<if $day > 7>>
+
+<<goto "Ending">>
+
+<<else>>
+
+[[開始新的一天|Hotel]]
+
+<</if>>
+
+
+
+:: Notebook {"position":"800,75","size":"100,100"}
+<h2>📖旅行筆記</h2>
+
+你學過的單字：
+
+<<for _word range $notebook>>
+
+• _word<br>
+
+<</for>>
+
+[[返回|Map]]
+
+
+:: Pier2 {"position":"775,700","size":"100,100"}
+<h2>🎨高雄駁二藝術特區</h2>
+
+你來到充滿創意的駁二藝術特區。
+
+學到新單字：
+
+藝術
+
+展覽
+
+創作
+
+<<run $todayWords.push("藝術")>>
+
+<<run $todayWords.push("展覽")>>
+
+<<run $todayWords.push("創作")>>
+
+<<run $notebook.push("藝術")>>
+
+<<run $notebook.push("展覽")>>
+
+<<run $notebook.push("創作")>>
+
+<<set $energy -= 20>>
+
+<<set $popularity += 100>>
+
+體力 -20
+
+人氣 +100
+
+[[返回地圖|Map]]
+
+
+
+:: Sleep {"position":"925,650","size":"100,100"}
+<h2>🌙睡前測驗</h2>
+
+「高鐵」是什麼？
+
+<<link "高速鐵路">>
+
+<<set $popularity += 100>>
+
+<<goto "NextDay">>
+
+<</link>>
+
+<br>
+
+<<link "公車">>
+
+<<goto "FailSleep">>
+
+<</link>>
+
+
+
+
+:: Start {"position":"250,200","size":"100,100"}
+<div class="cover">
+
+  <img src="https://www.vacationstravel.com/wp-content/uploads/2025/09/AdobeStock_59103108.jpg">
+
+  <h1>外籍留學生的環島旅行記</h1>
+
+  <p class="sub">
+
+    7天內完成環島挑戰，<br>
+
+    成為百萬旅遊網紅！
+
+  </p>
+
+  <div class="start">
+
+    [[開始旅行->Intro]]
+
+  </div>
+
+</div>
+
+
+:: StoryCaption {"position":"550,175","size":"100,100"}
+<h2>🌏環島旅行記</h2>
+
+<hr>
+
+第 $day 天
+
+<hr>
+
+⚡體力
+
+$energy / $maxEnergy
+
+<hr>
+
+⭐人氣值
+
+$popularity
+
+<hr>
+
+[[🗺️地圖|Map]]
+
+[[📖旅行筆記|Notebook]]
+
+
+:: StoryInit {"position":"75,75","size":"100,100"}
+<<set $day = 1>>
+
+<<set $energy = 100>>
+
+<<set $maxEnergy = 100>>
+
+<<set $popularity = 0>>
+
+<<set $todayWords = []>>
+
+<<set $notebook = []>>
+
+
+:: SunMoonLake {"position":"625,675","size":"100,100"}
+<h2>🌊日月潭</h2>
+
+你來到美麗的日月潭。
+
+學到新單字：
+
+湖泊
+
+腳踏車
+
+纜車
+
+<<run $todayWords.push("湖泊")>>
+
+<<run $todayWords.push("腳踏車")>>
+
+<<run $todayWords.push("纜車")>>
+
+<<run $notebook.push("湖泊")>>
+
+<<run $notebook.push("腳踏車")>>
+
+<<run $notebook.push("纜車")>>
+
+<<set $energy -= 20>>
+
+<<set $popularity += 100>>
+
+體力 -20
+
+人氣 +100
+
+[[返回地圖|Map]]
+
+
+:: Taipei {"position":"300,650","size":"100,100"}
+<h2>🚉台北車站</h2>
+
+你來到台北車站。
+
+學到新單字：
+
+高鐵
+
+捷運
+
+月台
+
+<<run $todayWords.push("高鐵")>>
+
+<<run $todayWords.push("捷運")>>
+
+<<run $todayWords.push("月台")>>
+
+<<run $notebook.push("高鐵")>>
+
+<<run $notebook.push("捷運")>>
+
+<<run $notebook.push("月台")>>
+
+<<set $energy -= 20>>
+
+<<set $popularity += 100>>
+
+體力 -20
+
+人氣 +100
+
+[[返回地圖|Map]]
+
+
+:: StoryStylesheet [stylesheet]
+/* 整體背景 */
+
+body {
+
+    background: #f3f1eb;
+
+    color: #222;
+
+    font-family: "Microsoft JhengHei", sans-serif;
+
+}
+
+/* 左側欄 */
+
+#ui-bar {
+
+    background: #dbe6dc;
+
+    color: #222;
+
+    border-right: 1px solid #bfc9c0;
+
+}
+
+/* 左側文字 */
+
+#ui-bar,
+
+#ui-bar a,
+
+#ui-bar button {
+
+    color: #222;
+
+}
+
+/* 主內容區 */
+
+.passage {
+
+    background: #ffffff;
+
+    color: #222;
+
+    max-width: 900px;
+
+    padding: 30px;
+
+    border-radius: 15px;
+
+    box-shadow: 0 0 12px rgba(0,0,0,0.1);
+
+    margin: 20px auto;
+
+}
+
+/* 標題 */
+
+h1 {
+
+    color: #2c5e3f;
+
+    text-align: center;
+
+}
+
+h2 {
+
+    color: #2c5e3f;
+
+}
+
+/* 連結按鈕 */
+
+a {
+
+    color: #2c5e3f;
+
+    font-weight: bold;
+
+    text-decoration: none;
+
+}
+
+a:hover {
+
+    color: #4b8b63;
+
+}
+
+/* 圖片 */
+
+img {
+
+    max-width: 100%;
+
+    border-radius: 10px;
+
+    display: block;
+
+    margin: 20px auto;
+
+}
+
+/* 分隔線 */
+
+hr {
+
+    border: none;
+
+    border-top: 1px solid #cccccc;
+
+}
